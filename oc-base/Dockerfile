@@ -1,9 +1,16 @@
+FROM golang:alpine AS go
+
+RUN CGO_ENABLED=0 go install github.com/qmaru/zstdexe@latest
+
 FROM cgr.dev/chainguard/wolfi-base AS build
+
+COPY --from=go /go/bin/zstdexe /usr/local/bin/zstdexe
 
 RUN apk add --no-cache curl bash
 
 # opencode core
-RUN curl -fsSL https://opencode.ai/v2/install | bash
+RUN curl -fsSL https://opencode.ai/v2/install | bash \
+    && ZSTDEXE_MEMFD=0 zstdexe /root/.opencode/bin/opencode
 
 FROM cgr.dev/chainguard/wolfi-base AS runtime
 

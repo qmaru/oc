@@ -10,7 +10,7 @@ RUN apk add --no-cache curl bash
 
 # opencode core
 RUN curl -fsSL https://opencode.ai/v2/install | bash \
-    && ZSTDEXE_MEMFD=0 zstdexe /root/.opencode/bin/opencode
+    && zstdexe /root/.opencode/bin/opencode
 
 FROM cgr.dev/chainguard/wolfi-base AS runtime
 
@@ -43,6 +43,7 @@ RUN ln -sf /usr/bin/python3.13 /usr/bin/python \
 ENV TZ=UTC \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
+    ZSTDEXE_MEMFD=0 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
